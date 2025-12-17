@@ -1,0 +1,24 @@
+# Flask
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Flask extensions
+Flask-Mail==0.9.1
+Flask-SQLAlchemy==3.1.1
+
+# Database
+SQLAlchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# AI/ML
+groq==0.14.0
+
+# JWT Authentication
+PyJWT==2.8.0
+bcrypt==4.1.2
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Production server
+gunicorn==21.2.0

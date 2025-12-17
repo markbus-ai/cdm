@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es" charset="UTF-8">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Código Del Mar</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Raleway:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <meta
+      name="description"
+      content="Desarrollo web y software a medida en Mar del Plata. Transformamos ideas en soluciones digitales para impulsar tu negocio."
+    />
+    <meta
+      name="keywords"
+      content="desarrollo web, software, Mar del Plata, aplicaciones, Python"
+    />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap"
+      as="style"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='img/favicon.png') }}"
+    />
+  </head>
+  <body>
+    <header class="sticky-header">
+      <nav>
+        <div class="logo">
+          <img
+            src="{{ url_for('static', filename='img/logo.jpg') }}"
+            alt="Código Del Mar Logo"
+            class="logo-img"
+          />
+        </div>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#sobre-nosotros">Nosotros</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto" class="contact-btn">Contáctanos</a>
+        </div>
+        <div class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Transformamos Ideas en Soluciones Digitales</h1>
+        <p>Desarrollo web y software a medida para impulsar tu negocio</p>
+        <a href="#contacto" class="cta-button"
+          >Inicia tu proyecto con nosotros</a
+        >
+      </div>
+    </section>
+    <section id="sobre-nosotros" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <div class="about-grid">
+          <div class="about-image">
+            <img
+              src="{{ url_for('static', filename='img/hero-bg.jpg') }}"
+              alt="Código del Mar"
+            />
+          </div>
+          <div class="about-content">
+            <p>
+              Somos Código del Mar, un equipo apasionado de desarrolladores de
+              Mar del Plata, comprometidos en navegar el vasto océano de la
+              creación de software innovador y de alta calidad.
+            </p>
+            <div class="about-features">
+              <div class="feature">
+                <i class="fas fa-code"></i>
+                <h3>Desarrollo Ágil</h3>
+                <p>
+                  Utilizamos metodologías modernas para obtener resultados
+                  eficientes
+                </p>
+              </div>
+              <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Equipo Dedicado</h3>
+                <p>Estamos comprometidos con tu éxito</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="servicios" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Desarrollo de Aplicaciones</h3>
+            <p>
+              Transformamos tus ideas en soluciones digitales funcionales con
+              Python y tecnologías modernas.
+            </p>
+            <a href="#contacto" class="service-link">Descubre más →</a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-laptop-code"></i>
+            <h3>Desarrollo Web</h3>
+            <p>
+              Diseñamos sitios web responsivos y profesionales que potencian tu
+              presencia digital.
+            </p>
+            <a href="#contacto" class="service-link">Descubre más →</a>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Asesoramiento</h3>
+            <p>
+              Ofrecemos guía experta para implementar soluciones tecnológicas
+              efectivas en tu negocio.
+            </p>
+            <a href="#contacto" class="service-link">Descubre más →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="proyectos" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Proyectos Destacados</h2>
+        <div class="projects-grid">
+          <!-- Proyecto 1: MozoPlus -->
+          <div class="project-card" onclick="openProjectModal('mozoplus')">
+            <div class="project-thumbnail">
+              <img
+                src="{{ url_for('static', filename='img/TAB_mesas.png') }}"
+                alt="MozoPlus"
+              />
+              <div class="project-overlay">
+                <i class="fas fa-search-plus"></i>
+                <span>Ver más</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>MozoPlus</h3>
+              <p>
+                Sistema integral de gestión para restaurantes que optimiza el
+                servicio y mejora la experiencia del cliente.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>SQLite</span>
+                <span>PyQt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proyecto 2: Bot WhatsApp Amigorena -->
+          <div class="project-card" onclick="openProjectModal('amigorena')">
+            <div class="project-thumbnail">
+              <img
+                src="{{ url_for('static', filename='img/whatsapp-bot.png') }}"
+                alt="Bot WhatsApp Amigorena"
+              />
+              <div class="project-overlay">
+                <i class="fas fa-search-plus"></i>
+                <span>Ver más</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Bot WhatsApp Amigorena</h3>
+              <p>
+                Bot de WhatsApp inteligente con 93% de precisión, procesando
+                más de 3000 mensajes para bicicletería Amigorena.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>WhatsApp API</span>
+                <span>IA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proyecto 3: whatsplay -->
+          <div class="project-card" onclick="openProjectModal('whatsplay')">
+            <div class="project-thumbnail">
+              <img
+                src="{{ url_for('static', filename='img/whatsplay.png') }}"
+                alt="whatsplay Library"
+              />
+              <div class="project-overlay">
+                <i class="fas fa-search-plus"></i>
+                <span>Ver más</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>whatsplay</h3>
+              <p>
+                Biblioteca open-source de scraping de WhatsApp para extracción
+                programática de conversaciones.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Selenium</span>
+                <span>Open Source</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proyecto 4: Appi.ar -->
+          <div class="project-card" onclick="openProjectModal('appiar')">
+            <div class="project-thumbnail">
+              <img
+                src="{{ url_for('static', filename='img/appiar.png') }}"
+                alt="Appi.ar App"
+              />
+              <div class="project-overlay">
+                <i class="fas fa-search-plus"></i>
+                <span>Ver más</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Appi.ar</h3>
+              <p>
+                Soporte y mantenimiento de aplicación galardonada con premios
+                nacionales e internacionales.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Mantenimiento</span>
+                <span>Soporte</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal de Galería de Proyectos -->
+    <div id="projectModal" class="project-modal">
+      <div class="modal-content-project">
+        <button class="modal-close" onclick="closeProjectModal()" aria-label="Cerrar modal">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div id="modalContent">
+          <!-- El contenido se cargará dinámicamente -->
+        </div>
+      </div>
+    </div>
+    <section id="contacto" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Contactanos</h2>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" id="name" name="name" required placeholder=" " />
+            <label for="name">Nombre</label>
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder=" "
+            />
+            <label for="email">Email</label>
+          </div>
+          <div class="form-group">
+            <textarea
+              id="message"
+              name="message"
+              required
+              placeholder=" "
+            ></textarea>
+            <label for="message">Mensaje</label>
+          </div>
+          <button type="submit" class="submit-btn">Enviar Mensaje</button>
+          <div id="formStatus" class="form-status"></div>
+        </form>
+      </div>
+    </section>
+    <footer id="contacto">
+      <div class="footer-content container">
+        <div class="footer-info">
+          <h3>Código Del Mar</h3>
+          <p>Transformando el futuro digital, una línea de código a la vez.</p>
+        </div>
+        <div class="footer-contact">
+          <h3>Contacto</h3>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/5492236684777" target="_blank"
+              >(+54 9) 223 668 4777</a
+            >
+          </div>
+          <div class="contact-item">
+            <i class="far fa-envelope"></i>
+            <a href="mailto:codigodelmar@gmail.com">codigodelmar@gmail.com</a>
+          </div>
+        </div>
+        <div class="footer-social">
+          <h3>Síguenos</h3>
+          <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Código Del Mar. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="chatbot-widget">
+        <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Abrir chat">
+            <i class="fas fa-comments"></i>
+        </button>
+        
+        <div id="chatbot-window" class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>
+                    <i class="fas fa-robot"></i>
+                    Asistente Virtual
+                </h3>
+                <button id="chatbot-close" class="chatbot-close" aria-label="Cerrar chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="chatbot-message bot-message" style="opacity: 1; transform: translateY(0);">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-wrapper">
+                        <div class="message-content">
+                            ¡Hola! 👋 Soy tu asistente virtual. ¿En qué puedo ayudarte hoy?
+                        </div>
+                        <div class="message-timestamp" id="welcome-timestamp"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="chatbot-form" class="chatbot-form">
+                <input 
+                    type="text" 
+                    id="chatbot-input" 
+                    class="chatbot-input" 
+                    placeholder="Escribe tu mensaje..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="chatbot-send" aria-label="Enviar mensaje">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script>
+        // Inicializar timestamp del mensaje de bienvenida
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomeTimestamp = document.getElementById('welcome-timestamp');
+            if (welcomeTimestamp) {
+                const now = new Date();
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                welcomeTimestamp.textContent = `${hours}:${minutes}`;
+            }
+        });
+    </script>
+</body>
+</html>
